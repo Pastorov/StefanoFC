@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEFANO PICONE | The 5-Minute Legend</title>
+
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #950740;
+            --accent: #c3073f;
+            --text: #ffffff;
+            --gold: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(149, 7, 64, 0.2) 0%, rgba(26, 26, 46, 1) 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid var(--accent);
+            object-fit: cover;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 0 50px var(--secondary);
+        }
+
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            margin-top: 20px;
+            letter-spacing: 5px;
+            text-shadow: 4px 4px var(--secondary);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            display: block;
+            color: var(--accent);
+        }
+
+        /* Carousel Section */
+        .carousel-container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            margin: 100px auto;
+            height: 500px;
+            overflow: hidden;
+            border: 4px solid var(--secondary);
+            border-radius: 20px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #prev { left: 10px; }
+        #next { right: 10px; }
+
+        /* Floating Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 100px 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            border-radius: 10px;
+            filter: grayscale(50%);
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .levitate {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .szczecin-tag {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <img src="https://snipboard.io/bDXfeY.jpg" alt="Stefano Picone" class="hero-img">
+        <h1>STEFANO PICONE</h1>
+        <p class="subtitle">51 YEARS OLD | SZCZECIN RESIDENT | BENCH LEGEND</p>
+        <div class="stat-card">
+            <p>PLAYING FOR</p>
+            <span class="stat-number">NIEDZWIEDZ FC</span>
+        </div>
+    </header>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <span class="stat-number">99%</span>
+            <p>BENCH TIME</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">5</span>
+            <p>MINUTES ALLOWED</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">∞</span>
+            <p>PASSION</p>
+        </div>
+    </div>
+
+    <section>
+        <h2 style="text-align: center; font-size: 3rem; margin-top: 100px;">THE MULTIVERSE OF STEFANO</h2>
+        <div class="carousel-container">
+            <button class="nav-btn" id="prev">PREV</button>
+            <button class="nav-btn" id="next">NEXT</button>
+            <div class="carousel-track" id="track">
+                <div class="carousel-slide">
+                    <img src="https://snipboard.io/9RZBXW.jpg" alt="Sailor Stefano">
+                    <div class="carousel-caption"><h3>THE CAPTAIN OF THE BENCH</h3></div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://snipboard.io/4k5J0v.jpg" alt="Avatar Stefano">
+                    <div class="carousel-caption"><h3>NA'VI DEFENDER (BEYOND EARTH)</h3></div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://snipboard.io/NOnucQ.jpg" alt="Meme Stefano">
+                    <div class="carousel-caption"><h3>THE SMILING STRATEGIST</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-item levitate" style="animation-delay: 0s;">
+            <img src="https://snipboard.io/hixJyU.jpg" alt="Stefano Profile">
+        </div>
+        <div class="gallery-item levitate" style="animation-delay: 1s;">
+            <img src="https://snipboard.io/RBJy74.jpg" alt="Stefano Sea">
+        </div>
+        <div class="gallery-item levitate" style="animation-delay: 2s;">
+            <img src="https://snipboard.io/VrytSM.jpg" alt="Stefano Close up">
+        </div>
+        <div class="gallery-item levitate" style="animation-delay: 0.5s;">
+            <img src="https://snipboard.io/zpjYTw.jpg" alt="Avatar">
+        </div>
+    </section>
+
+    <footer>
+        <p>Proudly warming the bench in <span class="szczecin-tag">Szczecin, Poland</span>.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">© 2026 Stefano Picone - Waiting for the substitution...</p>
+    </footer>
+
+    <script>
+        // Carousel Logic
+        const track = document.getElementById('track');
+        const slides = Array.from(track.children);
+        const nextButton = document.getElementById('next');
+        const prevButton = document.getElementById('prev');
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            const width = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${currentIndex * width}px)`;
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+
+        // Responsive resize
+        window.addEventListener('resize', updateCarousel);
+
+        // Simple Mouse Parallax for "Crazy" effect
+        document.addEventListener('mousemove', (e) => {
+            const items = document.querySelectorAll('.levitate');
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+
+            items.forEach(item => {
+                item.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
